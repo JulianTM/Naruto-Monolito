@@ -1,0 +1,36 @@
+
+@startuml
+class Aldea {
+  +id: int
+  +nombre: string
+}
+class Ninja {
+  +id: int
+  +nombre: string
+  +rango: RangoNinja
+  +ataque: int
+  +defensa: int
+  +chakra: int
+}
+class Jutsu {
+  +id: int
+  +nombre: string
+  +descripcion: text
+}
+class Mision {
+  +id: int
+  +nombre: string
+  +rango: RangoMision
+  +recompensa: int
+  +requisito_minimo: RangoNinja
+}
+class Asignacion {
+  +id: int
+  +estado: EstadoAsignacion
+}
+
+Aldea "1" -- "many" Ninja
+Ninja "many" -- "many" Jutsu : aprende >
+Ninja "1" -- "many" Asignacion
+Mision "1" -- "many" Asignacion
+@enduml

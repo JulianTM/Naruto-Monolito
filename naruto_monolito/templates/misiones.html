@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Misiones</h3>
+<p>
+  <a class="contrast" href="{{ url_for('report_misiones_csv') }}">⬇️ Exportar CSV (Misiones)</a>
+</p>
+<form method="post" action="{{ url_for('misiones_new') }}">
+  <div class="grid">
+    <label>Nombre
+      <input name="nombre" placeholder="Capturar nukenin" required>
+    </label>
+    <label>Rango
+      <select name="rango">
+        {% for r in RangoMision %}
+          <option value="{{ r.name }}">{{ r.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Recompensa (¥)
+      <input type="number" name="recompensa" value="0" min="0">
+    </label>
+    <label>Requisito mínimo (rango ninja)
+      <select name="requisito_minimo">
+        {% for r in RangoNinja %}
+          <option value="{{ r.name }}">{{ r.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit">Crear</button>
+</form>
+<hr>
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th><th>Rango</th><th>Recompensa</th><th>Requisito Mín.</th></tr></thead>
+  <tbody>
+    {% for m in misiones %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.rango.value }}</td>
+        <td>{{ m.recompensa }}</td>
+        <td>{{ m.requisito_minimo.value }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

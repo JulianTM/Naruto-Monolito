@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Jutsus</h3>
+<form method="post" action="{{ url_for('jutsus_new') }}">
+  <label>Nombre
+    <input name="nombre" placeholder="Rasengan" required>
+  </label>
+  <label>Descripción
+    <textarea name="descripcion" rows="2" placeholder="Breve descripción"></textarea>
+  </label>
+  <button type="submit">Crear</button>
+</form>
+<hr>
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th></tr></thead>
+  <tbody>
+    {% for j in jutsus %}
+      <tr><td>{{ j.id }}</td><td>{{ j.nombre }}</td><td>{{ j.descripcion }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,35 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naruto Monolito</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+  <nav class="container">
+    <ul>
+      <li><strong>Naruto Monolito</strong></li>
+    </ul>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Inicio</a></li>
+      <li><a href="{{ url_for('aldeas_list') }}">Aldeas</a></li>
+      <li><a href="{{ url_for('jutsus_list') }}">Jutsus</a></li>
+      <li><a href="{{ url_for('ninjas_list') }}">Ninjas</a></li>
+      <li><a href="{{ url_for('misiones_list') }}">Misiones</a></li>
+      <li><a href="{{ url_for('asignaciones_list') }}">Asignaciones</a></li>
+    </ul>
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="contrast" role="alert">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

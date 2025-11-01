@@ -1,0 +1,38 @@
+
+erDiagram
+    ALDEA ||--o{ NINJA : contiene
+    NINJA }o--o{ JUTSU : aprende
+    NINJA ||--o{ ASIGNACION : tiene
+    MISION ||--o{ ASIGNACION : pertenece
+
+    ALDEA {
+        int id PK
+        string nombre UK
+    }
+    NINJA {
+        int id PK
+        string nombre
+        string rango
+        int ataque
+        int defensa
+        int chakra
+        int aldea_id FK
+    }
+    JUTSU {
+        int id PK
+        string nombre UK
+        text descripcion
+    }
+    MISION {
+        int id PK
+        string nombre
+        string rango
+        int recompensa
+        string requisito_minimo
+    }
+    ASIGNACION {
+        int id PK
+        int ninja_id FK
+        int mision_id FK
+        string estado
+    }

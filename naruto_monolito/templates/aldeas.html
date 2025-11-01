@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Aldeas</h3>
+<form method="post" action="{{ url_for('aldeas_new') }}">
+  <label>Nombre de la aldea
+    <input name="nombre" placeholder="Konohagakure" required>
+  </label>
+  <button type="submit">Crear</button>
+</form>
+<hr>
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th></tr></thead>
+  <tbody>
+    {% for a in aldeas %}
+      <tr><td>{{ a.id }}</td><td>{{ a.nombre }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

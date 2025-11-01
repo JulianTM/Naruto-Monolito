@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Asignaciones</h3>
+<form method="post" action="{{ url_for('asignaciones_new') }}">
+  <div class="grid">
+    <label>Ninja
+      <select name="ninja_id">
+        {% for n in ninjas %}
+          <option value="{{ n.id }}">{{ n.nombre }} ({{ n.rango.value }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Misión
+      <select name="mision_id">
+        {% for m in misiones %}
+          <option value="{{ m.id }}">{{ m.nombre }} (req: {{ m.requisito_minimo.value }})</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit">Asignar</button>
+</form>
+<hr>
+<table>
+  <thead><tr><th>ID</th><th>Ninja</th><th>Misión</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for a in asignaciones %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.ninja.nombre }}</td>
+        <td>{{ a.mision.nombre }}</td>
+        <td>{{ a.estado.value }}</td>
+        <td>
+          {% if a.estado.name != 'Completada' %}
+          <form method="post" action="{{ url_for('asignaciones_completar', asig_id=a.id) }}">
+            <button type="submit">Marcar completada</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

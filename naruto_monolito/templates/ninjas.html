@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h3>Ninjas</h3>
+<p>
+  <a class="contrast" href="{{ url_for('report_ninjas_csv') }}">⬇️ Exportar CSV (Ninjas)</a>
+</p>
+<form method="post" action="{{ url_for('ninjas_new') }}">
+  <div class="grid">
+    <label>Nombre
+      <input name="nombre" placeholder="Naruto Uzumaki" required>
+    </label>
+    <label>Rango
+      <select name="rango">
+        {% for r in RangoNinja %}
+          <option value="{{ r.name }}">{{ r.value }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Aldea
+      <select name="aldea_id">
+        {% for a in aldeas %}
+          <option value="{{ a.id }}">{{ a.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="grid">
+    <label>Ataque <input name="ataque" type="number" value="10" min="0"></label>
+    <label>Defensa <input name="defensa" type="number" value="10" min="0"></label>
+    <label>Chakra <input name="chakra" type="number" value="10" min="0"></label>
+  </div>
+  <button type="submit">Registrar</button>
+</form>
+<hr>
+<table>
+  <thead><tr><th>ID</th><th>Nombre</th><th>Rango</th><th>Aldea</th><th>Ataque</th><th>Defensa</th><th>Chakra</th></tr></thead>
+  <tbody>
+    {% for n in ninjas %}
+      <tr>
+        <td>{{ n.id }}</td>
+        <td>{{ n.nombre }}</td>
+        <td>{{ n.rango.value }}</td>
+        <td>{{ n.aldea.nombre }}</td>
+        <td>{{ n.ataque }}</td>
+        <td>{{ n.defensa }}</td>
+        <td>{{ n.chakra }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
